@@ -2,6 +2,7 @@
 
 import React, { useState, useEffect } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { Menu, X, ArrowUpRight } from "lucide-react";
 import { siteContent } from "@/data/siteContent";
 
@@ -56,20 +57,21 @@ export function Navbar() {
       >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex items-center justify-between">
-            {/* Brand Logo / Monogram */}
+            {/* Brand Logo & Text */}
             <Link
               href="/"
               onClick={() => setMobileMenuOpen(false)}
               className="flex items-center gap-2.5 sm:gap-3 group focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-blue rounded-lg p-1"
             >
-              <div
-                className={`w-8 h-8 sm:w-9 sm:h-9 rounded-xl flex items-center justify-center font-heading font-bold text-xs sm:text-sm tracking-tight transition-transform group-hover:scale-105 ${
-                  isScrolled
-                    ? "bg-brand-blue text-white shadow-sm"
-                    : "bg-gradient-to-br from-brand-blue to-brand-cyan text-white shadow-glow"
-                }`}
-              >
-                AA
+              <div className="relative w-8 h-8 sm:w-9 sm:h-9 flex items-center justify-center shrink-0">
+                <Image
+                  src="/logo.png"
+                  alt="Adisea Affiliate Logo"
+                  width={36}
+                  height={36}
+                  className="w-full h-full object-contain transition-transform group-hover:scale-105"
+                  priority
+                />
               </div>
               <div className="flex flex-col">
                 <span className="font-heading font-bold text-sm sm:text-base tracking-tight leading-none">
